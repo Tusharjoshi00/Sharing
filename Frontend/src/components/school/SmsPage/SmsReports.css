@@ -1,0 +1,216 @@
+/* ================= SHARED DASHBOARD STYLES ================= */
+.sp-table-container {
+  overflow-x: auto;
+  background: white;
+}
+
+.sp-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sp-table th {
+  text-align: left;
+  padding: 16px 24px;
+  background: #f8fafc;
+  color: var(--sp-text-sub);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--sp-border);
+}
+
+.sp-table td {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--sp-border);
+  font-size: 0.875rem;
+  color: var(--sp-text-main);
+  vertical-align: middle;
+}
+
+.sp-table tr:hover td {
+  background: var(--sp-primary-light);
+}
+
+/* ================= BADGES ================= */
+.sp-badge {
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.sp-badge.group {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+.sp-badge.class {
+  background: #dcfce7;
+  color: #10b981;
+}
+
+.sp-badge.individual {
+  background: #e0f2fe;
+  color: #0ea5e9;
+}
+
+.sp-badge.mobile {
+  background: #fef3c7;
+  color: #f59e0b;
+}
+
+.sp-badge.success {
+  background: #dcfce7;
+  color: #10b981;
+}
+
+/* ================= SPECIALIZED UTILITIES ================= */
+.sp-msg-preview {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--sp-text-sub);
+  font-style: italic;
+}
+
+.sp-date-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--sp-primary);
+}
+
+.sp-loader-cell,
+.sp-empty-cell {
+  text-align: center;
+  padding: 48px !important;
+  color: var(--sp-text-sub);
+  font-weight: 500;
+}
+
+/* ================= STATS GRID (LEDGER) ================= */
+.sp-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.sp-stat-card {
+  background: white;
+  padding: 24px;
+  border-radius: var(--sp-radius);
+  border: 1px solid var(--sp-border);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: var(--sp-shadow);
+}
+
+.sp-stat-card.highlighted {
+  background: var(--sp-primary);
+  border-color: var(--sp-primary);
+}
+
+.sp-stat-card.highlighted .sp-stat-label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.sp-stat-card.highlighted .sp-stat-value {
+  color: white;
+}
+
+.sp-stat-card.highlighted .sp-stat-icon {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.sp-stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-bg-success {
+  background: #ecfdf5;
+  color: #10b981;
+}
+
+.sp-bg-danger {
+  background: #fef2f2;
+  color: #ef4444;
+}
+
+.sp-bg-primary {
+  background: var(--sp-primary-light);
+  color: var(--sp-primary);
+}
+
+.sp-stat-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--sp-text-sub);
+  margin-bottom: 4px;
+}
+
+.sp-stat-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--sp-text-main);
+}
+
+/* ================= MODALS ================= */
+.sp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.sp-modal {
+  background: white;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.sp-modal-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--sp-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sp-modal-body {
+  padding: 24px;
+}
+
+.sp-message-box {
+  background: #f8fafc;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--sp-border);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin-top: 8px;
+}
+
+.mt-32 {
+  margin-top: 32px;
+}

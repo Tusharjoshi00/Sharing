@@ -1,0 +1,338 @@
+/* StudentPerformance.css - Premium ERP Style - 2026 version */
+/* Adjusted for explicit .filter-row structure (2 fields per row) */
+
+/* ── CSS Variables ── */
+:root {
+  --primary: #0066cc;
+  /* search button */
+  --success: #16a34a;
+  /* save button */
+  --accent: #ec4899;
+  /* focus / highlights */
+  --bg-gradient-start: #eef2ff;
+  --bg-gradient-end: #f4f6fb;
+  --card-bg: white;
+  --border: #e2e8f0;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --table-hover: #fdf2f8;
+  --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 35px rgba(0, 0, 0, 0.08);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+}
+
+.sp-container-premium {
+  margin-left: 250px;
+  margin-top: 80px;
+  padding: 24px;
+  background: radial-gradient(circle at top left, var(--bg-gradient-start), transparent 40%),
+    linear-gradient(180deg, var(--bg-gradient-end), #eef2f7);
+  min-height: calc(100vh - 80px);
+  transition: margin-left 0.3s ease;
+  box-sizing: border-box;
+  width: calc(100% - 250px);
+}
+
+@media (max-width: 1024px) {
+  .sp-container-premium {
+    margin-left: 0;
+    width: 100%;
+    padding: 16px;
+  }
+}
+
+/* Header */
+.sp-header-premium {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.sp-header-premium h1 {
+  font-size: clamp(1.875rem, 5vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0 0 0.5rem;
+}
+
+.sp-header-premium p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Card */
+.sp-card-premium {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 2rem;
+  border: 1px solid var(--border);
+}
+
+/* Filters container - now flex column with row gaps */
+.sp-filters-premium {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  /* space between each filter-row */
+}
+
+/* Each row contains exactly 2 fields */
+.filter-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .filter-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Form group styling */
+.filter-group-premium {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filter-group-premium label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #374151;
+  user-select: none;
+}
+
+.filter-group-premium select,
+.filter-group-premium input {
+  padding: 0.9rem 1.125rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  background: white;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+  min-height: 48px;
+  /* better touch target */
+}
+
+.filter-group-premium select:focus,
+.filter-group-premium input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px hsla(330, 86%, 68%, 0.14);
+}
+
+/* Actions */
+.sp-actions-premium {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .sp-actions-premium {
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-top: 1.25rem;
+  }
+}
+
+.btn-search-premium,
+.btn-save-premium {
+  padding: 0.9rem 1.75rem;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  min-width: 140px;
+  min-height: 48px;
+}
+
+.btn-search-premium {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-search-premium:hover:not(:disabled) {
+  background: #0055b3;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 102, 204, 0.25);
+}
+
+.btn-save-premium {
+  background: var(--success);
+  color: white;
+}
+
+.btn-save-premium:hover:not(:disabled) {
+  background: #15803d;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
+}
+
+.btn-search-premium:disabled,
+.btn-save-premium:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  filter: grayscale(40%);
+}
+
+/* Table */
+.table-wrapper-premium {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.sp-table-premium {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: white;
+}
+
+.sp-table-premium thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #f8fafc;
+  padding: 1.25rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+  text-align: left;
+  border-bottom: 3px solid var(--accent);
+}
+
+.sp-table-premium td {
+  padding: 1.125rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.95rem;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.sp-table-premium tr:hover {
+  background: var(--table-hover);
+}
+
+/* Table inputs/selects */
+.marks-input-premium,
+.status-select-premium {
+  width: 100%;
+  max-width: 140px;
+  padding: 0.65rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  text-align: center;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.marks-input-premium:focus,
+.status-select-premium:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px hsla(330, 86%, 68%, 0.12);
+  outline: none;
+}
+
+/* No data message */
+.sp-no-data {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #94a3b8;
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+/* Student row status selection */
+.status-radio-group-table {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.status-radio-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.2s;
+}
+
+.status-radio-label input {
+  display: none;
+}
+
+.radio-circle {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--text-muted);
+  border-radius: 50%;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.status-radio-label:hover .radio-circle {
+  border-color: var(--accent);
+}
+
+.status-radio-label.active {
+  color: var(--accent);
+}
+
+.status-radio-label.active .radio-circle {
+  border-color: var(--accent);
+}
+
+.status-radio-label.active .radio-circle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  background-color: var(--accent);
+  border-radius: 50%;
+}
+
+/* S.No column alignment */
+.sp-table-premium td:first-child {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Small screen tweaks */
+@media (max-width: 640px) {
+
+  .filter-group-premium select,
+  .filter-group-premium input {
+    font-size: 0.92rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .btn-search-premium,
+  .btn-save-premium {
+    width: 100%;
+  }
+
+  .status-radio-group-table {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}

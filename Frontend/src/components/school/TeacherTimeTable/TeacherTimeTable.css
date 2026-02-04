@@ -1,0 +1,157 @@
+.tt-container29 {
+  margin-top: 90px;
+  margin-left: 250px;
+  padding: 28px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f4f8ff, #eaf1ff);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+/* ===== Cards ===== */
+.criteria-card29,
+.list-card29 {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 20px;
+  padding: 26px;
+  border-left: 6px solid #1e5fd8;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 25px 60px rgba(11, 60, 145, 0.18);
+  margin-bottom: 28px;
+}
+
+.criteria-header29 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0b3c91;
+  border-bottom: 2px solid #cfe0ff;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.criteria-header29 span {
+  color: #1e5fd8;
+}
+
+/* ===== Grid ===== */
+.criteria-grid29 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ===== Inputs ===== */
+.input-group29 label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.input-group29 select,
+.input-group29 input {
+  width: 100%;
+  height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid #cfe0ff;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.input-group29 select:focus,
+.input-group29 input:focus {
+  outline: none;
+  border-color: #1e5fd8;
+  box-shadow: 0 0 0 3px rgba(30, 95, 216, 0.2);
+}
+
+/* ===== Days ===== */
+.days-box29 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-top: 8px;
+}
+
+.days-box29 label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===== Button ===== */
+.search-btn29 {
+  width: 100%;
+  height: 44px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #1e5fd8, #0b3c91);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.search-btn29:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 35px rgba(30, 95, 216, 0.45);
+}
+
+/* ===== Search ===== */
+.search-filter29 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-filter29 input {
+  width: 220px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #cfe0ff;
+}
+
+/* ===== Table ===== */
+.table-area29 {
+  overflow-x: auto;
+}
+
+.timetable-table29 {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+}
+
+.timetable-table29 th {
+  background: #f1f6ff;
+  color: #0b3c91;
+  padding: 14px;
+  font-weight: 800;
+  position: sticky;
+  top: 0;
+}
+
+.timetable-table29 td {
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #eef2ff;
+  transition: 0.25s;
+}
+
+.timetable-table29 tr:hover td {
+  background: #f0f6ff;
+  transform: scale(1.01);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 820px) {
+  .criteria-grid29 {
+    grid-template-columns: 1fr;
+  }
+  .tt-container29 {
+    margin-left: 0;
+  }
+}

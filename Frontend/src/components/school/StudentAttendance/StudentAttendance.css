@@ -1,0 +1,505 @@
+/* ====================== ROOT VARIABLES ====================== */
+:root {
+  --pink: #fdf2f8;
+  --head-bg: #f7e5f5;
+  --row-bg: #f8faff;
+  --border: #e0d4e8;
+  --blue: #004585;
+  --green: #02a651;
+  --gray: #64748b;
+  --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.1);
+  --radius: 12px;
+  --transition: all 0.25s ease;
+}
+
+/* ====================== MAIN LAYOUT ====================== */
+.sa-root122 {
+   margin-left: 250px;
+  margin-top: 80px;
+  padding: 24px;
+  background: radial-gradient(
+      circle at top left,
+      #eef2ff,
+      transparent 40%
+    ),
+    linear-gradient(180deg, #f4f6fb, #eef2f7);
+  min-height: calc(100vh - 8vh);
+  transition: margin-left 0.3s ease;
+  box-sizing: border-box;
+  width: calc(100% - 250px);
+  max-width: 100%;
+}
+
+/* ====================== CRITERIA BOX ====================== */
+.criteria-box122 {
+  background: white;
+  border: 1px solid #cfe9d8;
+  padding: 24px;
+  border-radius: var(--radius);
+  margin-bottom: 28px;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(8px);
+  transition: var(--transition);
+}
+
+.criteria-box122:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.criteria-top-btn122 {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  z-index: 10;
+}
+
+.criteria-heading122 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 16px;
+}
+
+.criteria-row122 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.criteria-item122 {
+  flex: 1;
+  min-width: 200px;
+}
+
+.criteria-item122 label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.criteria-item122 select,
+.criteria-item122 input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #cfe9d8;
+  background: white;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.criteria-item122 select:focus,
+.criteria-item122 input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(0, 69, 133, 0.15);
+}
+
+/* ====================== BUTTONS ====================== */
+.btn122 {
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn122.primary122 {
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 69, 133, 0.25);
+}
+
+.btn122.primary122:hover {
+  background: #003366;
+  transform: translateY(-1px);
+}
+
+.btn122.green122 {
+  background: var(--green);
+  color: white;
+  box-shadow: 0 4px 12px rgba(2, 166, 81, 0.25);
+}
+
+.btn122.green122:hover {
+  background: #018541;
+  transform: translateY(-1px);
+}
+
+.search-btn122 {
+  height: 46px;
+  margin-top: 24px;
+}
+
+/* ====================== RESULT BOX ====================== */
+.result-box122 {
+  background: white;
+  padding: 24px;
+  border-radius: 4px;
+  border: 2px solid #2c3e50;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.result-header122 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.result-title122 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.result-subtitle122 {
+  font-size: 1rem;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+/* ====================== TABLE CONTROLS ====================== */
+.table-controls122 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+  align-items: center;
+}
+
+.column-select122,
+.table-search122 {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.column-select122 {
+  background: var(--green);
+  color: white;
+  border: none;
+  font-weight: 700;
+}
+
+.column-select122 option {
+  background: white;
+  color: #333;
+}
+
+.table-search122 {
+  flex: 1;
+  min-width: 240px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease;
+}
+
+.table-search122:focus {
+  outline: none;
+  border-color: #2c3e50;
+  box-shadow: 0 0 0 2px rgba(44, 62, 80, 0.1);
+}
+
+/* ====================== TABLE ====================== */
+.table-wrapper122 {
+  overflow-x: auto;
+  border: 2px solid #2c3e50;
+  border-radius: 4px;
+  margin-top: 12px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.att-table122 {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.att-table122 th {
+  background: #2c3e50;
+  color: white;
+  padding: 14px 12px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  border: 1px solid #1a252f;
+  border-bottom: 2px solid #1a252f;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  text-transform: uppercase;
+}
+
+.att-table122 th:first-child {
+  border-left: 1px solid #1a252f;
+}
+
+.att-table122 th:last-child {
+  border-right: 1px solid #1a252f;
+}
+
+.att-table122 td:first-child {
+  border-left: 1px solid #dee2e6;
+}
+
+.att-table122 td:last-child {
+  border-right: 1px solid #dee2e6;
+}
+
+.att-table122 td {
+  background: white;
+  padding: 12px;
+  text-align: center;
+  border: 1px solid #dee2e6;
+  font-size: 0.9rem;
+  color: #333;
+  vertical-align: middle;
+}
+
+.att-table122 tbody tr {
+  border-bottom: 1px solid #dee2e6;
+}
+
+.att-table122 tbody tr:last-child {
+  border-bottom: 2px solid #2c3e50;
+}
+
+/* Classic striped rows */
+.att-table122 tbody tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+.att-table122 tbody tr:nth-child(even) td {
+  background-color: #f8f9fa;
+}
+
+.att-table122 tbody tr:nth-child(odd) {
+  background-color: white;
+}
+
+.att-table122 tbody tr:nth-child(odd) td {
+  background-color: white;
+}
+
+/* Hover effect - subtle */
+.att-table122 tbody tr:hover {
+  background-color: #e9ecef !important;
+}
+
+.att-table122 tbody tr:hover td {
+  background-color: #e9ecef !important;
+}
+
+.name-cell122 {
+  font-weight: 600;
+  color: #2c3e50;
+  text-align: left !important;
+  padding-left: 16px !important;
+}
+
+/* Status-based row colors - subtle */
+.att-table122 tbody tr.att-row-present {
+  background-color: #f0f9f4 !important;
+}
+
+.att-table122 tbody tr.att-row-present td {
+  background-color: #f0f9f4 !important;
+}
+
+.att-table122 tbody tr.att-row-absent {
+  background-color: #fef2f2 !important;
+}
+
+.att-table122 tbody tr.att-row-absent td {
+  background-color: #fef2f2 !important;
+}
+
+.att-table122 tbody tr.att-row-leave {
+  background-color: #fffbeb !important;
+}
+
+.att-table122 tbody tr.att-row-leave td {
+  background-color: #fffbeb !important;
+}
+
+.att-table122 tbody tr.att-row-holiday {
+  background-color: #eff6ff !important;
+}
+
+.att-table122 tbody tr.att-row-holiday td {
+  background-color: #eff6ff !important;
+}
+
+/* Radio buttons - Classic style */
+.radio-cell122 {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 8px !important;
+}
+
+.radio-label122 {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: #2c3e50;
+  padding: 6px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  background: white;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.radio-label122:hover {
+  background-color: #f8f9fa;
+  border-color: #adb5bd;
+}
+
+.radio-label122 input[type="radio"] {
+  accent-color: #2c3e50;
+  cursor: pointer;
+  margin: 0;
+}
+
+/* Checked state for radio buttons - Classic style */
+.radio-label122.checked-present {
+  background-color: #10b981 !important;
+  border-color: #10b981 !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.radio-label122.checked-absent {
+  background-color: #ef4444 !important;
+  border-color: #ef4444 !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+.radio-label122.checked-leave {
+  background-color: #f59e0b !important;
+  border-color: #f59e0b !important;
+  color: white !important;
+  font-weight: 600;
+}
+
+/* Note box - Classic style */
+.note-box122 {
+  width: 100%;
+  min-width: 150px;
+  padding: 8px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  background: white;
+  color: #333;
+  transition: border-color 0.2s ease;
+}
+
+.note-box122:focus {
+  outline: none;
+  border-color: #2c3e50;
+  box-shadow: 0 0 0 2px rgba(44, 62, 80, 0.1);
+}
+
+.note-box122:disabled {
+  background-color: #e9ecef;
+  color: #6c757d;
+  cursor: not-allowed;
+}
+
+/* ====================== HOLIDAY POPUP ====================== */
+.holiday-popup122 {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.popup-content122 {
+  background: white;
+  padding: 28px;
+  width: 360px;
+  max-width: 90vw;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  animation: popupFade 0.3s ease-out;
+}
+
+@keyframes popupFade {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.popup-actions122 {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* ====================== STICKY SAVE BUTTON ====================== */
+.sticky-save-btn122 {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  box-shadow: 0 6px 20px rgba(0, 69, 133, 0.3);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* ====================== RESPONSIVE ====================== */
+@media (max-width: 992px) {
+  .sa-root122 {
+    padding-left: 20px;
+    padding-top: 80px;
+  }
+  .criteria-row122,
+  .table-controls122 {
+    flex-direction: column;
+  }
+  .criteria-item122 {
+    min-width: 100%;
+  }
+  .sticky-save-btn122 {
+    bottom: 10px;
+    right: 10px;
+  }
+}
+.sa-title122 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #1e293b;
+}

@@ -1,0 +1,16 @@
+// ... (imports at the top)
+import SchoolInfo from "./components/school/SchoolInfo/SchoolInfo";
+import Document from "./components/school/Document/Document";
+import BankDetail from "./components/school/BankDetail/BankDetail";
+import AddSalesExecutive from "./components/SuperAdmin/AddSalesExecutive/AddSalesExecutive";
+import MasterUserPage from "./components/SuperAdmin/MasterUserPage/MasterUserPage";
+import Request from "./components/SuperAdmin/Request/Request";
+import Newschool from "./components/Sales/Newschool/Newschool";
+import Renewal from "./components/Sales/Renewal/Renewal";
+import Digital from "./components/Sales/Newschool/Digital/Digital";
+import ApproveRequest1 from "./components/Sales/ApproveRequest1/ApproveRequest1";
+import Profile from "./components/Sales/Profile/Profile";
+import Reject from "./components/Sales/Reject/Reject";
+import PendingSchools from "./components/Sales/PendingSchools/PendingSchools"; // Added
+import SalesExecutivePage from "./components/SuperAdmin/SalesExecutivePage/SalesExecutivePage";
+// ... (rest of imports)

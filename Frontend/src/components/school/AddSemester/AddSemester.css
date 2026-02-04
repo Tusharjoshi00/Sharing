@@ -1,0 +1,323 @@
+.semCm__container {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(
+      circle at top left,
+      #eef2ff,
+      transparent 40%
+    ),
+    linear-gradient(180deg, #f4f6fb, #eef2f7);
+  max-width: 1600px;
+  margin: auto;
+  padding: 100px 20px 40px 280px;
+  min-height: 100vh;
+}
+
+.semCm__title {
+  margin-bottom: 28px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* CARD */
+.semCm__card {
+  background: #ffffff;
+  border-radius: 14px;
+  margin-bottom: 30px;
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.06),
+    0 30px 60px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.semCm__cardHeader {
+  padding: 18px 22px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #0f172a;
+  background: linear-gradient(180deg, #ffffff, #f5f8ff);
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.semCm__cardBody {
+  padding: 30px;
+}
+
+/* FORM – kept your original spacing */
+.semCm__formBlock,
+.semCm__formRow {
+  margin-bottom: 30px;
+}
+
+.semCm__label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.required::after {
+  content: " *";
+  color: #dc2626;
+}
+
+/* ── NEW: Class selection area ── */
+
+/* Search input inside class selection */
+.search-input {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 15px;
+  margin-bottom: 12px;
+  background: white;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+}
+
+/* Scrollable list of class options */
+.dropdown-list {
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  background: white;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.class-option {
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-size: 14.5px;
+  color: #374151;
+}
+
+.class-option:hover {
+  background: #f0f7ff;
+}
+
+.class-option.selected {
+  background: #eff6ff;
+  font-weight: 500;
+}
+
+.class-option input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #3b82f6;
+  pointer-events: none;
+}
+
+/* Selected classes – chips */
+.selected-classes-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  background: #f9fafb;
+}
+
+.no-selection {
+  color: #94a3b8;
+  font-style: italic;
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.class-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.25);
+}
+
+.chip-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: white;
+}
+
+.chip-text {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip-remove {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+  margin-left: 4px;
+}
+
+.chip-remove:hover {
+  color: #fee2e2;
+  transform: scale(1.15);
+}
+
+/* No results in dropdown */
+.no-results {
+  padding: 16px;
+  color: #64748b;
+  text-align: center;
+  font-style: italic;
+}
+
+/* ── Existing inputs (semester name, weightage) ── */
+.semCm__formRow input,
+.form-input {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: white;
+}
+
+.semCm__formRow input:focus,
+.form-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+}
+
+.semCm__formRow input.input-error,
+.form-input.input-error {
+  border-color: #ef4444;
+}
+
+.semCm__formRow input.input-error:focus,
+.form-input.input-error:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+/* Percentage suffix */
+.semCm__inputWithSuffix input {
+  padding-right: 48px;
+}
+
+.input-suffix {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+  pointer-events: none;
+  font-weight: 500;
+}
+
+/* ERRORS */
+.semCm__error,
+.error-text {
+  color: #ef4444;
+  font-size: 13px;
+  margin-top: 6px;
+  display: block;
+}
+
+/* DIVIDER + BUTTON – kept your nice gradient + lift effect */
+.semCm__divider {
+  margin: 35px 0;
+  border-top: 1px dashed #e5e7eb;
+}
+
+.semCm__buttonWrapper {
+  text-align: center;
+}
+
+.semCm__buttonWrapper button {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: #ffffff;
+  border: none;
+  padding: 14px 36px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+  transition: all 0.22s ease;
+}
+
+.semCm__buttonWrapper button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(37, 99, 235, 0.4);
+}
+
+.semCm__buttonWrapper button:active {
+  transform: translateY(0);
+}
+
+.plus {
+  font-size: 19px;
+  line-height: 1;
+  font-weight: bold;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .semCm__container {
+    padding: 90px 20px 40px 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .semCm__container {
+    padding: 80px 16px 32px 16px;
+  }
+
+  .semCm__formRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .dropdown-list {
+    max-height: 200px;
+  }
+
+  .semCm__buttonWrapper button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .class-chip {
+    font-size: 13px;
+    padding: 5px 10px;
+  }
+
+  .chip-text {
+    max-width: 120px;
+  }
+}

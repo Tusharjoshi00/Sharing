@@ -1,0 +1,432 @@
+/* Staff.css – Complete Professional & Fixed Version */
+.stf-container13 {
+    margin-left: 250px;
+    min-height: 100vh;
+    background: #f8fafc;
+    padding: 20px;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    margin-top: 100px;
+}
+
+.stf-main-content13 {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.stf-form-container13 {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+.stf-form-header13.centered13 {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    padding: 28px 20px;
+    text-align: center;
+    color: white;
+}
+
+.stf-form-header13.centered13 h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 0.8px;
+}
+
+/* Form Grid Layout */
+.stf-form-grid13 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    padding: 40px;
+    background: #ffffff;
+}
+
+.stf-form-column13 {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.stf-form-group13 {
+    display: flex;
+    flex-direction: column;
+}
+
+.stf-form-group13 label {
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 8px;
+    font-size: 14.5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.stf-required13 {
+    color: #ef4444;
+    font-size: 16px;
+}
+
+/* INPUTS, SELECTS, TEXTAREA – PERFECT CONSISTENCY */
+.stf-form-group13 input,
+.stf-form-group13 select,
+.stf-form-group13 textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 15px;
+    background-color: #fafbff;
+    transition: all 0.25s ease;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.stf-form-group13 input::placeholder,
+.stf-form-group13 textarea::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+}
+
+/* Custom Dropdown Arrow */
+.stf-form-group13 select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2364748b'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px;
+    padding-right: 48px !important;
+    cursor: pointer;
+}
+
+/* Hover & Focus States */
+.stf-form-group13 input:hover,
+.stf-form-group13 select:hover,
+.stf-form-group13 textarea:hover {
+    border-color: #94a3b8;
+    background-color: #ffffff;
+}
+
+.stf-form-group13 input:focus,
+.stf-form-group13 select:focus,
+.stf-form-group13 textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    z-index: 10;
+}
+
+/* Radio Buttons */
+.stf-radio-options13 {
+    display: flex;
+    gap: 24px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.stf-radio-options13 label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.stf-radio-options13 label:hover {
+    background: #eff6ff;
+    border-color: #3b82f6;
+}
+
+.stf-radio-options13 input[type="radio"] {
+    accent-color: #3b82f6;
+    width: 18px;
+    height: 18px;
+}
+
+/* Upload Section */
+.stf-upload-section13 {
+    padding: 0 40px 40px;
+    background: #f8fafc;
+}
+
+.stf-upload-title13.centered13 {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 28px;
+    padding-top: 20px;
+}
+
+.stf-upload-grid-inline13 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+}
+
+.stf-upload-item-inline13 {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 68px;
+}
+
+.stf-upload-item-inline13:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.12);
+}
+
+.stf-upload-label13 {
+    font-weight: 600;
+    color: #1e293b;
+    width: 140px;
+    font-size: 14.5px;
+    flex-shrink: 0;
+}
+
+.stf-file-input-inline13 {
+    flex: 1;
+    background: #3b82f6;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stf-file-input-inline13:hover {
+    background: #2563eb;
+}
+
+.stf-file-input-inline13 input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    left: 0;
+    top: 0;
+}
+
+.stf-file-name13 {
+    margin-top: 8px;
+    font-size: 13.5px;
+    color: #64748b;
+    font-weight: 500;
+    word-break: break-all;
+}
+
+/* Message Alert */
+.stf-message13 {
+    padding: 16px 24px;
+    margin: 24px 40px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border: 1px solid transparent;
+}
+
+/* Save Button */
+.stf-form-actions13 {
+    text-align: center;
+    padding: 40px;
+    background: white;
+    border-top: 1px solid #e2e8f0;
+}
+
+.stf-save-btn13 {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    color: white;
+    border: none;
+    padding: 16px 48px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+    transition: all 0.3s ease;
+    min-width: 200px;
+}
+
+.stf-save-btn13:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+}
+
+.stf-save-btn13:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+    transform: none;
+    opacity: 0.7;
+}
+/* Beautiful readonly field styling */
+.stf-form-group13 input[readonly],
+.stf-form-group13 textarea[readonly] {
+    background-color: #f8fafc !important;
+    color: #1e293b;
+    font-weight: 500;
+    border: 2px solid #e2e8f0;
+    cursor: default;
+}
+
+/* Highlight important fields */
+.stf-form-group13 input[readonly][value*="PAN"],
+.stf-form-group13 input[readonly][value*="Teacher"],
+.stf-form-group13 input[readonly][value*="Admin"] {
+    background-color: #dbeafe !important;
+    color: #1e40af;
+    font-weight: 600;
+}
+
+.stf-form-group13 input[readonly][value*="O+"],
+.stf-form-group13 input[readonly][value*="A+"],
+.stf-form-group13 input[readonly][value*="B+"],
+.stf-form-group13 input[readonly][value*="AB+"] {
+    background-color: #fefce8 !important;
+    color: #a16207;
+    font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .stf-form-grid13 {
+        grid-template-columns: 1fr;
+        padding: 30px;
+    }
+    .stf-container13 {
+        margin-left: 0 !important;
+        margin-top: 20px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .stf-upload-grid-inline13 {
+        grid-template-columns: 1fr;
+    }
+    .stf-upload-item-inline13 {
+        flex-direction: column;
+        text-align: center;
+    }
+    .stf-upload-label13 {
+        width: auto;
+        margin-bottom: 10px;
+    }
+    .stf-radio-options13 {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .stf-save-btn13 {
+        width: 100%;
+        padding: 18px;
+    }
+}
+/* ========== TEACHING CLASS CHECKBOXES - MODERN PILL STYLE ========== */
+.stf-teaching-class-group13 {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.stf-teaching-class-option13 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 14px 20px;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  min-height: 56px;
+}
+
+.stf-teaching-class-option13:hover {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.12);
+}
+
+.stf-teaching-class-option13 input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #94a3b8;
+  border-radius: 6px;
+  margin-right: 16px;
+  display: grid;
+  place-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.stf-teaching-class-option13 input[type="checkbox"]::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  transform: scale(0);
+  transition: 0.15s ease;
+  background-color: #3b82f6;
+  box-shadow: inset 12px 12px #3b82f6;
+}
+
+.stf-teaching-class-option13 input[type="checkbox"]:checked {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+}
+
+.stf-teaching-class-option13 input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+
+.stf-teaching-class-option13 input[type="checkbox"]:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.stf-teaching-class-option13 label {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: #1e293b;
+  cursor: pointer;
+  user-select: none;
+  margin: 0;
+  width: 100%;
+}
+
+/* Active/Checked State Enhancement */
+.stf-teaching-class-option13:has(input[type="checkbox"]:checked) {
+  background: #dbeafe;
+  border-color: #3b82f6;
+  box-shadow: 0 6px 18px rgba(59, 130, 246, 0.18);
+}

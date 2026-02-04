@@ -1,0 +1,389 @@
+/* ==================================================
+   Class Time Table – Blue Theme (COMPLETE FULL CSS)
+   ================================================== */
+
+.ct-container28 {
+  margin-top: 100px;
+  margin-left: 250px;
+  padding: 28px;
+  font-family: "Inter", system-ui, sans-serif;
+  background: linear-gradient(180deg, #f4f8ff, #eaf1ff);
+  min-height: calc(100vh - 100px);
+}
+
+/* ---------------- Page Title ---------------- */
+.main-title28 {
+  font-size: 34px;
+  font-weight: 800;
+  text-align: center;
+  color: #0b3c91;
+  margin-bottom: 30px;
+}
+
+/* ====================== CRITERIA CARD ====================== */
+.criteria-card28 {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 22px 55px rgba(11, 60, 145, 0.15);
+  border-left: 6px solid #1e5fd8;
+}
+
+.criteria-title28 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0b3c91;
+  margin-bottom: 18px;
+}
+
+/* ROW */
+.criteria-row28.full-width28 {
+  display: flex;
+  gap: 20px;
+  align-items: flex-end;
+  flex-wrap: nowrap;
+}
+
+/* ITEM */
+.criteria-item28 {
+  flex: 1;
+  position: relative;
+}
+
+.criteria-item28 label {
+  display: block;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+/* ---------------- Dropdowns ---------------- */
+.criteria-item28 select {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid #cfe0ff;
+  border-radius: 12px;
+  font-size: 14px;
+  background: #ffffff;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.criteria-item28 select:focus {
+  border-color: #1e5fd8;
+  box-shadow: 0 0 0 3px rgba(30, 95, 216, 0.2);
+}
+
+/* ====================== SELECT DAYS ====================== */
+.dropdown-btn28 {
+  height: 44px;
+  width: 100%;
+  padding: 0 14px;
+  border: 1.5px solid #cfe0ff;
+  border-radius: 12px;
+  font-size: 14px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  position: relative;
+}
+
+.dropdown-btn28::after {
+  content: "▾";
+  font-size: 16px;
+  color: #0b3c91;
+}
+
+/* DROPDOWN PANEL */
+.days-dropdown28 {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(11, 60, 145, 0.18);
+  border: 1px solid #cfe0ff;
+  padding: 16px;
+  z-index: 999;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  row-gap: 12px;
+}
+
+.days-dropdown28 label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ====================== SEARCH BUTTON ====================== */
+.search-btn28.small-search28 {
+  height: 44px;
+  padding: 0 24px;
+  background: linear-gradient(135deg, #1e5fd8, #0b3c91);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.search-btn28.small-search28:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(30, 95, 216, 0.45);
+}
+
+/* ====================== TABLE CARD ====================== */
+.table-card28 {
+  margin-top: 32px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 22px 55px rgba(11, 60, 145, 0.15);
+  border-left: 6px solid #1e5fd8;
+}
+
+.table-header28 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.table-header28 h3 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #0b3c91;
+}
+
+.header-btns28 button {
+  margin-left: 12px;
+  padding: 10px 20px;
+  background: #1e5fd8;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.header-btns28 button:hover {
+  background: #0b3c91;
+}
+
+/* ====================== TABLE ====================== */
+.table-scroll28 {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+.timetable-table28 {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+}
+
+/* Table Header (Days) */
+.timetable-table28 thead th {
+  background-color: #1e5fd8 !important;
+  color: #ffffff !important;
+  font-weight: 800;
+  padding: 16px 12px;
+  text-align: center;
+  font-size: 15px;
+  border: 1.5px solid #333;
+}
+
+.period-header28 {
+  background-color: #0b3c91 !important;
+  text-align: left !important;
+  padding-left: 20px !important;
+  width: 180px;
+}
+
+.day-header28 {
+  background-color: #1e5fd8 !important;
+}
+
+.timetable-table28 td {
+  border: 1.5px solid #333;
+  padding: 12px 8px;
+  text-align: center;
+  vertical-align: middle;
+  height: 90px;
+}
+
+.period-col28 {
+  background-color: #f5f5f5;
+  text-align: left !important;
+  padding-left: 15px;
+  font-weight: bold;
+  width: 180px;
+}
+
+.period-col28 b {
+  display: block;
+  font-size: 15px;
+  color: #000;
+}
+
+.time-text28 {
+  font-size: 11px;
+  color: #555;
+  font-weight: normal;
+  margin-top: 4px;
+}
+
+/* Selects (Screen) */
+.select-subject28,
+.select-teacher28 {
+  width: 100%;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #cfe0ff;
+  background: #ffffff;
+  font-size: 13px;
+}
+
+.select-teacher28 {
+  margin-top: 6px;
+  color: #1e40af;
+  font-weight: 600;
+}
+
+/* ================= PRINT & SCREEN VIEW SEPARATION ================= */
+.screen-view28 {
+  display: block;
+}
+
+.print-view28 {
+  display: none;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.teacher-name28 {
+  font-weight: 600;
+  color: #1e40af;
+  font-size: 12px;
+}
+
+/* ====================== SAVE BUTTON ====================== */
+.save-btn28 {
+  margin-top: 18px;
+  background: linear-gradient(135deg, #1e5fd8, #0b3c91);
+  color: #ffffff;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.save-btn28:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(30, 95, 216, 0.45);
+}
+
+/* ====================== PRINT STYLES ====================== */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .table-card28,
+  .table-card28 * {
+    visibility: visible;
+  }
+
+  .table-card28 {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    background: white;
+  }
+
+  .table-header28,
+  .header-btns28,
+  .save-btn28,
+  .no-print28,
+  .criteria-card28,
+  .main-title28,
+  .screen-view28 {
+    display: none !important;
+  }
+
+  .timetable-table28 thead {
+    display: table-header-group;
+  }
+
+  .timetable-table28 th {
+    background-color: #1e5fd8 !important;
+    color: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .period-header28 {
+    background-color: #0b3c91 !important;
+  }
+
+  .screen-view28,
+  .no-print28 {
+    display: none !important;
+  }
+
+  .print-view28 {
+    display: block !important;
+    font-weight: 500;
+    color: #000;
+  }
+
+  .teacher-name28 {
+    color: #1e40af !important;
+  }
+
+  td b {
+    font-weight: bold;
+    color: #000;
+    font-size: 14px;
+  }
+
+  td:empty::after,
+  .print-view28:empty::after {
+    content: "-";
+    color: #999;
+  }
+
+  @page {
+    margin: 1cm;
+  }
+}
+
+/* ====================== RESPONSIVE ====================== */
+@media (max-width: 992px) {
+  .ct-container28 {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .criteria-row28.full-width28 {
+    flex-direction: column;
+  }
+
+  .search-btn28.small-search28 {
+    width: 100%;
+  }
+}

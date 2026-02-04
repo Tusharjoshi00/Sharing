@@ -1,0 +1,474 @@
+/* src/components/SuperAdmin/SalesExecutive/AddSalesExecutive.css */
+
+/* ========== GLOBAL & LAYOUT ========== */
+.se-main-content {
+  margin-left: 250px;
+  padding: 24px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  min-height: calc(100vh - 80px);
+  margin-top: 80px;
+  transition: margin-left 0.3s ease;
+}
+
+.se-container {
+  max-width: 1300px;
+  margin: 0 auto 70px;
+  padding: 0 20px;
+}
+
+.se-section-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 20px;
+  padding-left: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ========== CARD ========== */
+.se-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.se-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* ========== FORM STYLING ========== */
+.se-sales-form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.se-form-row {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.se-form-row-compact {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+
+.se-form-group {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+}
+
+.se-form-group label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.se-required {
+  color: #dc2626;
+  font-weight: 800;
+}
+
+.se-form-input {
+  height: 52px;
+  padding: 0 18px;
+  font-size: 15.5px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  outline: none;
+  background: #ffffff;
+  transition: all 0.3s ease;
+}
+
+.se-form-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.15);
+  transform: translateY(-2px);
+}
+
+.se-form-input::placeholder {
+  color: #94a3b8;
+}
+
+/* Password Field */
+.se-password-container {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.se-password-input {
+  flex: 1;
+  height: 52px;
+  padding: 0 18px;
+  font-size: 15px;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.se-generate-btn {
+  height: 52px;
+  padding: 0 24px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #2563eb;
+  background: #dbeafe;
+  border: 2px solid #93c5fd;
+  border-radius: 12px;
+  cursor: not-allowed;
+  opacity: 0.7;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+/* Save Button */
+.se-button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.se-save-button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 56px;
+  padding: 0 48px;
+  font-size: 17px;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+}
+
+.se-save-button:hover:not(:disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(37, 99, 235, 0.4);
+}
+
+.se-save-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========== TABLE ========== */
+.se-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.se-search-bar {
+  width: 380px;
+  height: 52px;
+  padding: 0 20px 0 50px;
+  font-size: 15.5px;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  outline: none;
+  background: white;
+  transition: all 0.3s;
+}
+
+.se-search-bar:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.15);
+}
+
+.se-search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+  font-size: 20px;
+  pointer-events: none;
+}
+
+.se-table-wrapper {
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.se-sales-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.se-sales-table th {
+  background: #f8fafc;
+  padding: 18px 16px;
+  text-align: left;
+  font-weight: 700;
+  color: #1e293b;
+  border-bottom: 3px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.se-sales-table th:first-child,
+.se-sales-table td:first-child {
+  padding-left: 28px;
+}
+
+.se-sales-table td {
+  padding: 20px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.se-sales-table tr:hover {
+  background-color: #f8fafc;
+}
+
+.se-name-cell {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.se-password-cell {
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  background: #fef2f2;
+  color: #dc2626;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1.5px dashed #fca5a5;
+  display: inline-block;
+  min-width: 110px;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Status Badge */
+.status-badge {
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.status-badge.active {
+  background: #dcfce7;
+  color: #166534;
+  border: 2px solid #86efac;
+}
+
+.status-badge.blocked {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 2px solid #fca5a5;
+}
+
+/* Inactive Row */
+.inactive-row {
+  opacity: 0.6;
+  background: #fef2f2 !important;
+}
+
+.inactive-row .se-name-cell {
+  text-decoration: line-through;
+  color: #991b1b;
+}
+
+/* Action Buttons */
+.se-actions-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.se-icon-btn {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 16px;
+}
+
+.se-icon-btn.edit {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.se-icon-btn.key {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.se-icon-btn.block {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.se-icon-btn.activate {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.se-icon-btn:hover {
+  transform: scale(1.1);
+  filter: brightness(0.9);
+}
+
+/* Modal */
+.se-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.se-modal {
+  background: white;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 500px;
+  padding: 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Portfolio Specific */
+.se-code-badge {
+  background: #f1f5f9;
+  color: #475569;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-family: monospace;
+}
+
+.se-username-sub {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.se-stats-inline {
+  display: flex;
+  gap: 8px;
+}
+
+.se-stat-item {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.se-stat-item.approved {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.se-stat-item.pending {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.se-stat-item.rejected {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.se-contact-cell {
+  line-height: 1.4;
+}
+
+.se-email-sub {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.se-mini-btn {
+  padding: 6px 12px;
+  background: white;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .se-main-content {
+    margin-left: 0;
+    padding: 16px;
+    margin-top: 70px;
+  }
+
+  .se-form-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .se-container {
+    padding: 0;
+  }
+}

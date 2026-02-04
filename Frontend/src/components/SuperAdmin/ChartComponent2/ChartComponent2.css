@@ -1,0 +1,89 @@
+/* ChartComponent2.css - All classes renamed with cc2- prefix + 12 suffix */
+
+.cc2-container12 {
+  max-width: 70vw;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.cc2-search-form12 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.cc2-school-input12 {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.cc2-search-button12 {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.cc2-search-button12:hover {
+  background-color: #0056b3;
+}
+
+.cc2-chart-wrapper12 {
+  position: relative;
+  height: 400px;
+  margin-bottom: 10px;
+}
+
+.cc2-chart-wrapper12 canvas {
+  background-color: white;
+  border-radius: 4px;
+}
+
+.cc2-summary-text12 {
+  text-align: center;
+  color: #333;
+  font-weight: bold;
+  margin: 0;
+  padding: 10px;
+  background-color: white;
+  border-radius: 4px;
+  font-size: 1.1rem;
+}
+
+.cc2-download-button12 {
+  display: block;
+  margin: 20px auto 0;
+  padding: 10px 24px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.cc2-download-button12:hover {
+  background-color: #218838;
+}
+
+.cc2-no-data12 {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  padding: 20px;
+  font-size: 1.1rem;
+}

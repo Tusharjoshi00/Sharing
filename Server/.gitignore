@@ -1,0 +1,9 @@
+@"
+node_modules
+.env
+.DS_Store
+logs
+"@ | Out-File -Encoding UTF8 .gitignore
+echo node_modules> .gitignore
+echo .env>> .gitignore
+echo MAIN_RP>> .gitignore

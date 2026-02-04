@@ -1,0 +1,190 @@
+/* Reuse most styles from AddSemester.css – only add differences */
+
+.semCm__twoColumnLayout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 32px;
+  padding: 24px 30px 30px;
+}
+
+.semester-list-panel {
+  border-right: 1px solid #e5e7eb;
+  padding-right: 20px;
+}
+
+.semester-list {
+  max-height: 520px;
+  overflow-y: auto;
+  margin-top: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.semester-item {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.semester-item:hover {
+  background: #f0f7ff;
+}
+
+.semester-item.active {
+  background: #eff6ff;
+  border-left: 4px solid #3b82f6;
+  padding-left: 12px;
+}
+
+.semester-name {
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 15px;
+}
+
+.semester-meta {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #64748b;
+  display: flex;
+  gap: 16px;
+}
+
+.class-count {
+  font-weight: 500;
+}
+
+.mode-toggle {
+  display: flex;
+  margin-bottom: 24px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: #f8fafc;
+  font-weight: 600;
+  font-size: 14.5px;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mode-btn.active {
+  background: #3b82f6;
+  color: white;
+}
+
+.mode-btn.danger.active {
+  background: #ef4444;
+}
+
+.mode-btn:hover:not(.active) {
+  background: #f1f5f9;
+}
+
+/* Delete UI */
+.delete-warning {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 24px;
+  text-align: center;
+}
+
+.delete-warning p {
+  margin: 0 0 20px;
+  color: #991b1b;
+  font-size: 15.5px;
+}
+
+.delete-confirm {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.btn-cancel {
+  background: #e5e7eb;
+  color: #374151;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-delete {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-delete:hover {
+  background: #dc2626;
+}
+
+.btn-delete.pulse {
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.delete-hint {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #b91c1c;
+  font-style: italic;
+}
+
+.no-selection-placeholder {
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 16px;
+  font-style: italic;
+  text-align: center;
+  padding: 40px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .semCm__twoColumnLayout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .semester-list-panel {
+    border-right: none;
+    border-bottom: 1px solid #e5e7eb;
+    padding-right: 0;
+    padding-bottom: 20px;
+  }
+
+  .semester-list {
+    max-height: 320px;
+  }
+}
+
+@media (max-width: 640px) {
+  .semCm__cardBody {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,16 @@
+@import './SmsReports.css';
+
+/* Specialized overrides for financial ledger if any */
+.sp-debit-cell {
+  color: #ef4444;
+  font-weight: 700;
+}
+
+.sp-credit-cell {
+  color: #10b981;
+  font-weight: 700;
+}
+
+.sp-desc-cell {
+  font-weight: 500;
+}

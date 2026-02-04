@@ -1,0 +1,89 @@
+.sh-container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    margin-left: 260px; /* Offset for sidebar */
+}
+
+.sh-header h1 {
+    font-size: 2rem;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.sh-header p {
+    color: #64748b;
+    margin-bottom: 2rem;
+}
+
+.sh-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.sh-stat-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+    transition: transform 0.2s;
+}
+
+.sh-stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.sh-stat-card h3 {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+}
+
+.sh-stat-value {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.sh-stat-card.total { border-top: 4px solid #3b82f6; }
+.sh-stat-card.pending { border-top: 4px solid #f59e0b; }
+.sh-stat-card.approved { border-top: 4px solid #10b981; }
+.sh-stat-card.rejected { border-top: 4px solid #ef4444; }
+
+.sh-quick-actions h2 {
+    font-size: 1.5rem;
+    color: #1e293b;
+    margin-bottom: 1.5rem;
+}
+
+.sh-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.sh-actions-grid button {
+    background: #004585;
+    color: white;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.sh-actions-grid button:hover {
+    background: #003366;
+}
+
+@media (max-width: 1024px) {
+    .sh-container {
+        margin-left: 0;
+        padding-top: 5rem;
+    }
+}

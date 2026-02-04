@@ -1,0 +1,235 @@
+/* ==================================================
+   Settings Page – Beautiful Blue Theme (CSS ONLY)
+   ================================================== */
+
+/* PAGE CONTAINER */
+.set-page-container27 {
+  margin-left: 250px;
+  margin-top: 80px;
+  padding: 30px;
+  min-height: calc(100vh - 80px);
+  background: linear-gradient(180deg, #f4f8ff, #eaf1ff);
+  font-family: "Inter", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* CARD */
+.set-card27 {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 32px 36px;
+  box-shadow: 0 22px 55px rgba(11, 60, 145, 0.15);
+}
+
+/* SECTION TITLE */
+.set-section-title27 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0b3c91;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #cfe0ff;
+}
+
+/* FORM */
+.set-form27 {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* FORM ROW */
+.set-row27 {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.set-row27 label {
+  width: 420px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.set-row27 label.req {
+  color: #dc2626;
+}
+
+/* INPUTS */
+.set-row27 input {
+  width: 420px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #cfe0ff;
+  font-size: 14px;
+  background: #ffffff;
+  transition: all 0.25s ease;
+}
+
+.set-row27 input:focus {
+  outline: none;
+  border-color: #1e5fd8;
+  box-shadow: 0 0 0 3px rgba(30, 95, 216, 0.2);
+}
+
+/* INFO TEXT */
+.set-info27 {
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #0b3c91;
+  background: #f1f6ff;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border-left: 5px solid #1e5fd8;
+}
+
+/* TABLE */
+.set-table27 {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(11, 60, 145, 0.15);
+}
+
+.set-table27 th {
+  background: linear-gradient(135deg, #1e5fd8, #0b3c91);
+  color: #ffffff;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.set-table27 td {
+  padding: 14px;
+  border-bottom: 1px solid #eef2ff;
+  text-align: center;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.set-table27 td:first-child {
+  text-align: left;
+  font-weight: 600;
+  color: #0b3c91;
+}
+
+.set-table27 tr:hover td {
+  background: #f8fbff;
+}
+
+/* TABLE INPUTS */
+.set-table27 input {
+  width: 120px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid #cfe0ff;
+  font-size: 14px;
+  text-align: center;
+  transition: all 0.25s ease;
+}
+
+.set-table27 input:focus {
+  outline: none;
+  border-color: #1e5fd8;
+  box-shadow: 0 0 0 2px rgba(30, 95, 216, 0.2);
+}
+
+/* REQUIRED TEXT */
+.red {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .set-page-container27 {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .set-row27 {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .set-row27 label,
+  .set-row27 input {
+    width: 100%;
+  }
+}
+.day-box {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.day-box label {
+  font-weight: 600;
+  color: #0b3c91;
+}
+
+select {
+  width: 420px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #cfe0ff;
+  font-size: 14px;
+}
+/* ================= PRINT FIX ================= */
+@media print {
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Hide non-print elements */
+  .no-print28 {
+    display: none !important;
+  }
+
+  /* Ensure table is visible */
+  .table-card28 {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+  }
+
+  /* Remove scroll restriction */
+  .table-scroll28 {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  th,
+  td {
+    border: 1px solid #000 !important;
+    color: #000 !important;
+    padding: 6px !important;
+    font-size: 12px !important;
+  }
+
+  /* Force page break handling */
+  tr {
+    page-break-inside: avoid;
+  }
+
+  /* Print header info */
+  .table-header28 h3::after {
+    content: " (Printed)";
+    font-size: 12px;
+    font-weight: normal;
+  }
+}

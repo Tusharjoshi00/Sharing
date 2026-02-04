@@ -1,0 +1,188 @@
+/* =====================================
+   Staff Birthday – Beautiful Blue Theme
+   ===================================== */
+
+.bday-wrapper {
+  margin-left: 250px;
+  margin-top: 90px;
+  padding: 32px;
+  min-height: calc(100vh - 90px);
+  background: linear-gradient(180deg, #f4f8ff, #eaf1ff);
+  font-family: "Inter", system-ui, sans-serif;
+  border-radius: 0;
+}
+
+/* TITLE */
+.bday-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #0b3c91;
+  margin-bottom: 20px;
+}
+
+/* SEARCH */
+.bday-search {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #cfe0ff;
+  font-size: 15px;
+  outline: none;
+  background: #ffffff;
+  margin-bottom: 14px;
+  transition: all 0.25s ease;
+}
+
+.bday-search:focus {
+  border-color: #1e5fd8;
+  box-shadow: 0 0 0 3px rgba(30, 95, 216, 0.2);
+}
+
+/* MONTH FILTER */
+.bday-month-select {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #cfe0ff;
+  background: #ffffff;
+  font-size: 15px;
+  margin-bottom: 24px;
+  outline: none;
+}
+
+/* LIST */
+.bday-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* CARD */
+.bday-card {
+  background: #ffffff;
+  padding: 18px 22px;
+  border-radius: 18px;
+  box-shadow: 0 16px 35px rgba(11, 60, 145, 0.12);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 6px solid #1e5fd8;
+  transition: all 0.25s ease;
+}
+
+.bday-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 45px rgba(11, 60, 145, 0.2);
+}
+
+/* NAME */
+.bday-card h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #0b3c91;
+  font-weight: 600;
+}
+
+/* DOB */
+.bday-card p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #475569;
+}
+
+.bday-card span {
+  color: #1e5fd8;
+  font-weight: 600;
+}
+
+/* TODAY HIGHLIGHT */
+.bday-card.bday-highlight {
+  background: linear-gradient(135deg, #eef4ff, #ffffff);
+  border-left-color: #0b3c91;
+}
+
+/* TODAY BADGE */
+.bday-today-badge {
+  background: linear-gradient(135deg, #1e5fd8, #0b3c91);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  animation: pulse 1.8s infinite;
+}
+
+/* ACTIONS */
+.bday-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* BUTTONS */
+.bday-sms-btn,
+.bday-email-btn {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* SMS BUTTON */
+.bday-sms-btn {
+  background: linear-gradient(135deg, #1e5fd8, #0b3c91);
+  color: #ffffff;
+}
+
+.bday-sms-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px rgba(30, 95, 216, 0.45);
+}
+
+/* EMAIL BUTTON */
+.bday-email-btn {
+  background: #e6efff;
+  color: #0b3c91;
+}
+
+.bday-email-btn:hover {
+  background: #d6e5ff;
+}
+
+/* EMPTY */
+.bday-empty {
+  text-align: center;
+  color: #1e5fd8;
+  margin-top: 30px;
+  font-size: 16px;
+}
+
+/* ANIMATION */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .bday-wrapper {
+    margin-left: 0;
+    margin-top: 70px;
+  }
+
+  .bday-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .bday-card-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
