@@ -1,0 +1,141 @@
+.signature-section {
+  padding: 24px 0;
+}
+
+.section-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 32px 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.signature-form-row {
+  display: grid;
+  grid-template-columns: 70px 2fr 160px 160px auto 220px;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: #f9fafb;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+.header-row {
+  background: #f3f4f6;
+  font-weight: 600;
+  color: #374151;
+  padding: 12px 16px;
+  border-radius: 8px 8px 0 0;
+  margin-bottom: 0;
+  border-bottom: none;
+  display: grid;
+  grid-template-columns: 70px 2fr 160px 160px auto 220px;
+  gap: 16px;
+}
+
+.field-header {
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field input[type="text"],
+.field input[type="number"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+  margin-top: 4px;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.file-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.file-btn {
+  background: #2563eb;
+  color: white;
+  padding: 9px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.file-btn:hover {
+  background: #1d4ed8;
+}
+
+.file-info {
+  font-size: 0.9rem;
+  color: #6b7280;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1024px) {
+  .signature-form-row,
+  .header-row {
+    grid-template-columns: 70px 1fr 140px 140px;
+    grid-template-areas:
+      "rank name class type"
+      "upload upload alignment alignment";
+    gap: 14px;
+  }
+
+  .field.upload {
+    grid-area: upload;
+  }
+
+  .field.alignment {
+    grid-area: alignment;
+  }
+}
+
+@media (max-width: 680px) {
+  .signature-form-row,
+  .header-row {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .radio-group {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .file-input-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

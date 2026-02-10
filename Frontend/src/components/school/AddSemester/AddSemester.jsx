@@ -21,7 +21,7 @@ const AddSemester = () => {
     }
 
     api.get(`/api/classes?schoolId=${schoolId}`)
-      .then(res => setClassList(res.data || []))
+      .then(res => setClassList(Array.isArray(res.data) ? res.data : (res.data?.data || [])))
       .catch(err => {
         console.error("Failed to load classes:", err);
         toast.error("Failed to load class list. Please try again.", {
@@ -78,7 +78,7 @@ const AddSemester = () => {
 
     const payload = {
       classes: selectedClasses.map(c => c.id),
-      term: semesterName.trim(),
+      term: semesterName.trim().replace(/\w\S*/g, (txt) => txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase()),
       weightage: Number(weightage),
     };
 

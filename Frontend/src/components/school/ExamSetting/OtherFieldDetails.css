@@ -1,0 +1,151 @@
+.other-field-details {
+  padding: 24px 0;
+}
+
+.form-section {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.required {
+  color: #ef4444;
+  margin-left: 4px;
+  font-size: 1.1rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin-bottom: 32px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: #2d3748;
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 32px;
+  margin-top: 8px;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.98rem;
+  color: #374151;
+}
+
+/* Table Styles */
+.other-values-table {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 16px;
+  background: #f9fafb;
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 60px 1fr 80px 1fr 140px 180px;
+  background: #f3f4f6;
+  font-weight: 600;
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  gap: 12px;
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 60px 1fr 80px 1fr 140px 180px;
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  gap: 12px;
+  align-items: center;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.table-row input[type="text"],
+.table-row input[type="number"] {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.basis-radio {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.basis-radio label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .table-header,
+  .table-row {
+    grid-template-columns: 50px 1fr 70px 1fr 120px;
+    grid-template-areas:
+      "select name rank label basis"
+      ". value value value value";
+    gap: 10px;
+  }
+
+  .table-header > :nth-child(6),
+  .table-row > :nth-child(6) {
+    grid-area: value;
+    margin-top: 8px;
+  }
+
+  .basis-radio {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .table-header,
+  .table-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .table-header {
+    font-size: 0.9rem;
+  }
+
+  .table-row input,
+  .basis-radio {
+    width: 100%;
+  }
+}

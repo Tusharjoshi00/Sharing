@@ -1,0 +1,376 @@
+/* src/components/StudentResult/StudentResult.css */
+:root {
+  --primary-blue: #0055aa;
+  --primary-green: #00b56b;
+  --light-green-bg: #f0f9f5;
+  --very-light-mint: #f8fdfa;
+  --hover-blue: #004080;
+  --hover-green: #00995c;
+  --soft-blue-tint: #e6f0ff;
+  --soft-mint-tint: #f5fff8;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --glow: 0 0 20px rgba(0, 181, 107, 0.12);
+  --transition: all 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ───────────── Container & Card ───────────── */
+.container92 {
+  margin-left: 250px;
+  margin-top: 80px;
+  min-height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f0f9f5 0%, #e8f4ff 100%);
+  padding: 40px 20px;
+  width: calc(100% - 250px);
+  box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+  .container92 {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px;
+  }
+}
+
+.card92 {
+  background: linear-gradient(145deg, #ffffff 0%, #f9fdfc 100%);
+  border-radius: 20px;
+  box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.7), var(--glow);
+  width: 100%;
+  max-width: 960px;
+  padding: 45px 55px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.card92::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, var(--primary-blue), var(--primary-green));
+  opacity: 0.85;
+}
+
+.card92:hover {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12), var(--glow);
+  transform: translateY(-8px);
+}
+
+/* ───────────── Headings ───────────── */
+.container92 h2 {
+  color: var(--primary-blue);
+  font-size: 1.85rem;
+  margin-bottom: 36px;
+  position: relative;
+  padding-bottom: 14px;
+  letter-spacing: -0.3px;
+}
+
+.container92 h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 80px;
+  height: 5px;
+  background: var(--primary-green);
+  border-radius: 5px;
+  transition: width 0.5s ease;
+}
+
+.container92 h2:hover::after {
+  width: 160px;
+}
+
+/* ───────────── Form Layout ───────────── */
+.form-section92 {}
+
+.fields-row92 {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 28px;
+}
+
+.form-group92 {
+  flex: 1;
+  position: relative;
+}
+
+.form-group92 label {
+  display: block;
+  margin-bottom: 10px;
+  color: #2d3748;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.form-group92:hover label {
+  color: var(--primary-green);
+}
+
+.required92::after {
+  content: ' *';
+  color: #e53e3e;
+  font-weight: bold;
+}
+
+select {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1.02rem;
+  background-color: white;
+  color: #2d3748;
+  cursor: pointer;
+  transition: var(--transition);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath fill='%230055aa' d='M7 10.5L12.5 5l1 1L7 12.5 0.5 6l1-1z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  background-size: 14px;
+}
+
+select:hover {
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 4px rgba(0, 181, 107, 0.15);
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 5px rgba(0, 85, 170, 0.22);
+}
+
+.last-one92 {
+  margin-bottom: 40px;
+}
+
+/* ───────────── Search Button ───────────── */
+.search-button92 {
+  background: linear-gradient(90deg, var(--primary-blue), #0066cc);
+  color: white;
+  border: none;
+  padding: 15px 42px;
+  border-radius: 12px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.search-button92:hover {
+  background: var(--hover-blue);
+  transform: translateY(-4px);
+}
+
+.search-icon92 {
+  width: 22px;
+  height: 22px;
+  position: relative;
+}
+
+.search-icon92::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 3px solid white;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.search-icon92::after {
+  content: '';
+  width: 9px;
+  height: 3px;
+  background: white;
+  position: absolute;
+  top: 13px;
+  left: 11px;
+  transform: rotate(45deg);
+}
+
+/* ───────────── Student List ───────────── */
+.list-section92 {
+  margin-top: 55px;
+  padding-top: 40px;
+  border-top: 1px solid #e2e8f0;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+}
+
+thead tr {
+  background: linear-gradient(90deg, rgba(0, 181, 107, 0.12), rgba(0, 85, 170, 0.08));
+}
+
+th,
+td {
+  padding: 15px 18px;
+}
+
+th {
+  color: var(--primary-blue);
+  font-weight: 700;
+}
+
+tbody tr {
+  background: white;
+  border-radius: 12px;
+  transition: var(--transition);
+}
+
+tbody tr:hover {
+  transform: translateY(-4px);
+  background: #ecfff6;
+}
+
+/* ───────────── Checkboxes ───────────── */
+input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  accent-color: var(--primary-green);
+}
+
+/* ───────────── Select Buttons ───────────── */
+.select-controls92 {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.select-btn92 {
+  padding: 12px 32px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.select-all-btn92 {
+  background: linear-gradient(90deg, var(--primary-blue), #0066cc);
+  color: white;
+}
+
+.unselect-btn92 {
+  background: linear-gradient(90deg, #f56565, #e53e3e);
+  color: white;
+}
+
+/* ───────────── Declare Button ───────────── */
+.declare-button92 {
+  margin-top: 36px;
+  background: linear-gradient(90deg, var(--primary-green), #00c97a);
+  color: white;
+  border: none;
+  padding: 16px 52px;
+  border-radius: 14px;
+  font-size: 1.12rem;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.declare-button92:disabled {
+  background: #b3e8d0;
+  cursor: not-allowed;
+}
+
+.declare-button92.active-pulse92::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse92 2s infinite;
+}
+
+@keyframes pulse92 {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+  }
+
+  100% {
+    width: 500px;
+    height: 500px;
+    opacity: 0;
+  }
+}
+
+/* ───────────── Status Badges & Action ───────────── */
+.status-badge-declared {
+  background-color: #e6fffa;
+  color: #2c7a7b;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid #b2f5ea;
+  display: inline-block;
+}
+
+.status-badge-pending {
+  background-color: #fffaf0;
+  color: #9c4221;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid #feebc8;
+  display: inline-block;
+}
+
+.view-marksheet-btn {
+  background: var(--primary-blue);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.view-marksheet-btn:hover:not(:disabled) {
+  background: var(--hover-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 85, 170, 0.2);
+}
+
+.view-marksheet-btn:disabled {
+  background: #cbd5e0;
+  cursor: not-allowed;
+  opacity: 0.7;
+}

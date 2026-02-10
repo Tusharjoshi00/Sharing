@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* src/components/school/StudentResult/MarkSheet.css */
+
+.marksheet-outer {
+  margin-left: 250px;
+  margin-top: 80px;
+  min-height: calc(100vh - 80px);
+  background-color: #f7fafc;
+  padding: 40px 20px;
+  width: calc(100% - 250px);
+  box-sizing: border-box;
+}
+
+@media (max-width: 1024px) {
+  .marksheet-outer {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px;
+  }
+}
+
+.marksheet-container {
+  max-width: 900px;
+  margin: 0 auto;
+  background-color: white;
+  padding: 50px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
+  position: relative;
+}
+
+.print-btn {
+  position: fixed;
+  top: 30px;
+  right: 50px;
+  background: #3182ce;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+}
+
+.print-btn:hover {
+  background: #2b6cb0;
+}
+
+/* Header */
+.marksheet-header {
+  text-align: center;
+  border-bottom: 2px solid #2d3748;
+  padding-bottom: 25px;
+  margin-bottom: 35px;
+}
+
+.school-name {
+  font-size: 2.2rem;
+  color: #1a202c;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.school-address {
+  color: #4a5568;
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+
+.dynamic-headers {
+  margin: 15px 0;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.exam-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #2d3748;
+  margin: 20px 0 10px;
+  text-decoration: underline;
+}
+
+/* Info Grid */
+.student-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 40px;
+  background: #f8fafc;
+  padding: 25px;
+  border-radius: 10px;
+}
+
+.info-item {
+  display: flex;
+  gap: 12px;
+}
+
+.info-label {
+  font-weight: 700;
+  color: #4a5568;
+  min-width: 140px;
+}
+
+/* Area Section & Tables */
+.area-section {
+  margin-bottom: 30px;
+}
+
+.area-header {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #2d3748;
+}
+
+.marks-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+
+.marks-table th,
+.marks-table td {
+  border: 1px solid #cbd5e0;
+  padding: 12px;
+  text-align: center;
+}
+
+.marks-table .subject-name {
+  text-align: left;
+  padding-left: 20px;
+}
+
+/* Summary Box */
+.result-summary {
+  margin-top: 40px;
+  padding: 20px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-around;
+  background: #f7fafc;
+}
+
+/* Signatures */
+.signatures-container {
+  margin-top: 80px;
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.signature-block {
+  flex: 1;
+  text-align: center;
+}
+
+.signature-block.align-left {
+  text-align: left;
+}
+
+.signature-block.align-left .sig-space {
+  justify-content: flex-start;
+}
+
+.signature-block.align-right {
+  text-align: right;
+}
+
+.signature-block.align-right .sig-space {
+  justify-content: flex-end;
+}
+
+.sig-space {
+  height: 60px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.sig-image {
+  max-height: 100%;
+  max-width: 150px;
+}
+
+.sig-line-gap {
+  width: 100%;
+  border-top: 1px dashed #4a5568;
+}
+
+.signature-line {
+  border-top: 1px solid #2d3748;
+  padding-top: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.no-marks-msg {
+  text-align: center;
+  padding: 40px;
+  color: #e53e3e;
+  font-weight: 600;
+  background: #fff5f5;
+  border-radius: 8px;
+}
+
+@media print {
+  .marksheet-outer {
+    padding: 0;
+    background: white;
+  }
+
+  .marksheet-container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+  }
+
+  .print-btn {
+    display: none !important;
+  }
+}

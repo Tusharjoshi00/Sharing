@@ -65,6 +65,7 @@ import UPIQRCode from "./components/school/UPIQRCode/UPIQRCode";
 import AddSemester from "./components/school/AddSemester/AddSemester";
 import EditDeleteSemester from "./components/school/EditDeleteSemester/EditDeleteSemester";
 import ExamSetting from "./components/school/ExamSetting/ExamSetting";
+import EditDeleteExamSetting from "./components/school/ExamSetting/EditDeleteExamSetting";
 import AddExam from "./components/school/AddExam/AddExam";
 import EditExam from "./components/school/EditExam/EditExam";
 import DeleteExamPerformance from "./components/school/DeleteExamPerformance.jsx/DeleteExamPerformance.jsx";
@@ -81,6 +82,10 @@ import StudentBirthday from "./components/school/StudentBirthday/StudentBirthday
 import StudentPromotion from "./components/school/StudentPromotion/StudentPromotion";
 import StudentAttendance from "./components/school/StudentAttendance/StudentAttendance";
 import StudentDocuments from "./components/school/StudentDocuments/StudentDocuments";
+import StudentResult from "./components/school/StudentResult/StudentResult";
+import MarkSheet from "./components/school/StudentResult/MarkSheet";
+import BulkMarkSheet from "./components/school/StudentResult/BulkMarkSheet";
+import BulkPrintMarkSheet from "./components/school/StudentResult/BulkPrintMarkSheet";
 
 
 
@@ -226,9 +231,11 @@ export const routeConfig = {
     { path: "/AddSemester", component: AddSemester },
     { path: "/EditDeleteSemester", component: EditDeleteSemester },
     { path: "/ExamSetting", component: ExamSetting },
+    { path: "/EditDeleteExamSetting", component: EditDeleteExamSetting },
     { path: "/AddExam", component: AddExam },
-    {path:"/EditExam",component:EditExam},
-    {path:"/DeleteExamPerformance",component:DeleteExamPerformance},
+    { path: "/EditExam", component: EditExam },
+    { path: "/StudentResults", component: StudentPerformance },
+    { path: "/DeleteExamPerformance", component: DeleteExamPerformance },
 
     { path: "/StudentPerformance", component: StudentPerformance },
     { path: "/ClassSectionTransfer", component: ClassSectionTransfer },
@@ -238,13 +245,18 @@ export const routeConfig = {
     { path: "/StudentAttendance", component: StudentAttendance },
     { path: "/StudentDocuments", component: StudentDocuments },
 
-     { path: "/assignhomework", component: AssignHomework },
+    { path: "/assignhomework", component: AssignHomework },
     { path: "/evaluatehomework", component: EvaluateHomework },
 
     { path: "/sms", component: SmsPage },
     { path: "/sms-delivery-report", component: SmsDeliveryReport },
     { path: "/sms-ledger", component: SmsReportLedger },
     { path: "/sms-purchase-history", component: SmsPurchaseHistory },
+    { path: "/studentresult", component: StudentResult },
+    { path: "/DeclareResultClass", component: StudentResult }, // Reusing StudentResult for class-wise for now
+    { path: "/marksheet/:id", component: MarkSheet },
+    { path: "/BulkMarkSheet", component: BulkMarkSheet },
+    { path: "/bulk-print-marksheet", component: BulkPrintMarkSheet },
 
 
 

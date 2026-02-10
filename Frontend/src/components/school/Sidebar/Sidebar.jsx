@@ -181,17 +181,19 @@ const SIDEBAR_ITEMS = [
       { name: "AddSemester", icon: ChevronsRight, path: "/AddSemester" },
       { name: "Edit/DeleteSemester", icon: ChevronsRight, path: "/EditDeleteSemester" },
       { name: "Exam Setting", icon: ChevronsRight, path: "/ExamSetting" },
+      { name: "Edit/Delete Exam Setting", icon: ChevronsRight, path: "/EditDeleteExamSetting" },
 
       { name: "Add Exam", icon: ChevronsRight, path: "/AddExam" },
       { name: "Edit Exam", icon: ChevronsRight, path: "/EditExam" },
       { name: "Exam Ordering", icon: ChevronsRight, path: "/ExamOrdering" },
 
       { name: "Declare Result (Class)", icon: ChevronsRight, path: "/DeclareResultClass" },
-      { name: "Declare Result (Student Wise)", icon: ChevronsRight, path: "/DeclareResultStudent" },
+      { name: "Declare Result (Student Wise)", icon: ChevronsRight, path: "/studentresult" },
 
       { name: "Hold Student Result", icon: ChevronsRight, path: "/HoldStudentResult" },
       { name: "Exam Lock", icon: ChevronsRight, path: "/ExamLock" },
       { name: "Exam Full Name", icon: ChevronsRight, path: "/ExamFullName" },
+      { name: "Marksheet", icon: ChevronsRight, path: "/BulkMarkSheet" },
       { name: "Delete Exam Performance", icon: ChevronsRight, path: "/DeleteExamPerformance" }
 
     ],

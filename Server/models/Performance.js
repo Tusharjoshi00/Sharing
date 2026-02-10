@@ -75,14 +75,28 @@ const performanceSchema = new mongoose.Schema({
       default: 'MARKS'
     },
     grade: { type: String },
-    remarks: { type: String }
+    remarks: { type: String },
+
+    // ──────────────────────────────
+    // NEW FIELDS ADDED HERE
+    resultDeclared: {
+      type: Boolean,
+      default: false
+    },
+    declaredAt: {
+      type: Date
+    },
+    declaredBy: {
+      type: String
+    }
+    // ──────────────────────────────
   }],
 
   totalStudents: { type: Number, default: 0 },
   markedBy: { type: String },
   isPublished: { type: Boolean, default: false },
   publishedAt: { type: Date }
-}, { 
+}, {
   timestamps: true,
   toJSON: { virtuals: true },
   toObject: { virtuals: true }

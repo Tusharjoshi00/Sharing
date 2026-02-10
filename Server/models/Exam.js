@@ -63,6 +63,11 @@ const examSchema = new mongoose.Schema({
     type: Number,
     default: 33
   },
+  evaluationType: {
+    type: String,
+    enum: ['Marks', 'Grade'],
+    default: 'Marks'
+  },
   weightage: {
     type: Number,
     default: 0,
@@ -88,8 +93,8 @@ const examSchema = new mongoose.Schema({
       return `${year}-${year + 1}`;
     }
   }
-}, { 
-  timestamps: true 
+}, {
+  timestamps: true
 });
 
 // Index for unique exams per school/class/section/semester/exam name

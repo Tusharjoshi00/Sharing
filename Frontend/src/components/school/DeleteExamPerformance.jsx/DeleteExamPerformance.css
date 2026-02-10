@@ -1,6 +1,25 @@
 /* DeleteExamPerformance.css */
 /* Enhanced version - fully compatible with current JSX + small polish */
 
+.semCm__container {
+  margin-left: 250px;
+  margin-top: 80px;
+  padding: 24px;
+  min-height: calc(100vh - 80px);
+  width: calc(100% - 250px);
+  box-sizing: border-box;
+  background-color: #f8fafc;
+  transition: margin-left 0.3s ease;
+}
+
+@media (max-width: 1024px) {
+  .semCm__container {
+    margin-left: 0;
+    width: 100%;
+    padding: 16px;
+  }
+}
+
 .delete-exam__form {
   padding: 30px 30px 20px;
 }
@@ -41,7 +60,8 @@
 .form-input select {
   width: 100%;
   padding: 12px 16px;
-  padding-right: 40px; /* space for custom arrow */
+  padding-right: 40px;
+  /* space for custom arrow */
   border: 1px solid #d1d5db;
   border-radius: 10px;
   font-size: 15px;

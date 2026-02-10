@@ -29,11 +29,18 @@ const createSemester = async (req, res) => {
       });
     }
 
-    // Optional: Check if term already exists for this school (if you want uniqueness)
-    // const existing = await Semester.findOne({ schoolId, term: term.trim() });
-    // if (existing) {
-    //   return res.status(400).json({ success: false, message: 'This term name already exists' });
-    // }
+    // Check if term already exists for this school (case-insensitive)
+    const existing = await Semester.findOne({
+      schoolId,
+      term: { $regex: new RegExp(`^${term.trim()}$`, "i") }
+    });
+
+    if (existing) {
+      return res.status(400).json({
+        success: false,
+        message: 'Semester already there. Add class from edit.'
+      });
+    }
 
     const newSemester = new Semester({
       schoolId,
@@ -184,6 +191,6 @@ const deleteSemester = async (req, res) => {
 module.exports = {
   createSemester,
   getAllSemesters,
-  updateSemester,     
-  deleteSemester      
+  updateSemester,
+  deleteSemester
 };

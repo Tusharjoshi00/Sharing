@@ -47,7 +47,7 @@ const EditExam = () => {
   const loadClasses = async (sid) => {
     try {
       const res = await api.get(`/api/classes?schoolId=${sid}`);
-      setClassList(res.data || []);
+      setClassList(Array.isArray(res.data) ? res.data : (res.data?.data || []));
     } catch (err) {
       toast.error("Failed to load classes");
     }

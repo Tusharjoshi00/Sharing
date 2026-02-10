@@ -15,7 +15,10 @@ const {
   togglePublishResults,
   searchPerformanceForDelete,
   deletePerformance,
-  bulkDeletePerformance
+  bulkDeletePerformance,
+  declareStudentResult,
+  checkDeclarationStatus,
+  checkPerformanceExists
 } = require('../controllers/performanceController');
 
 // Apply auth to all routes (recommended)
@@ -92,6 +95,25 @@ router.delete(
   bulkDeletePerformance
 );
 
-module.exports = router;const mongoose = require('mongoose');
+// NEW ROUTE
+router.post(
+  '/declare-result',
+  verifyRole(['SCHOOL', 'SUPERADMIN', 'Class Teacher']),
+  declareStudentResult
+);
+
+router.post(
+  '/check-declaration-status',
+  verifyRole(['SCHOOL', 'SUPERADMIN', 'Class Teacher']),
+  checkDeclarationStatus
+);
+
+router.post(
+  '/check-performance-exists',
+  verifyRole(['SCHOOL', 'SUPERADMIN', 'Class Teacher']),
+  checkPerformanceExists
+);
+
+module.exports = router;
 
 

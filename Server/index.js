@@ -90,6 +90,7 @@ app.use("/api/teacher-timetable", require("./routes/teacherTimetable.routes"));
 // ================== Exam Management ==================
 app.use("/api/exams", require("./routes/examRoutes"));
 app.use("/api/semesters", require("./routes/semesterRoutes"));  // ← Added for Add Semester feature
+app.use("/api/exam-settings", require("./routes/examSettingRoutes"));
 
 // ================== Startup Function ==================
 const startServer = async () => {

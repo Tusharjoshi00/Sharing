@@ -16,8 +16,17 @@ const {
   updateSubExam
 } = require('../controllers/examController');
 
-const auth = require('../middleware/auth');           
-const { verifyRole } = require('../middleware/rbac'); 
+const { getExamMarksByStudentId } = require('../controllers/performanceController');
+
+const {
+  createExamSettings,
+  getExamSettings,
+  updateExamSettings,
+  deleteExamSettings
+} = require('../controllers/examSettingController');
+
+const auth = require('../middleware/auth');
+const { verifyRole } = require('../middleware/rbac');
 
 
 // Specific routes PEHLE
@@ -35,4 +44,8 @@ router.patch('/:id/declare-result', declareResult);
 
 router.get('/semester/list', getExamsBySemester);
 router.put('/:examId/subexam/:subExamId', updateSubExam);
+
+// Performance routes
+router.get('/exam-marks/:studentId', getExamMarksByStudentId);
+
 module.exports = router;

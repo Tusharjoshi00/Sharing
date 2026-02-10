@@ -6,7 +6,7 @@ const createSchoolinfo = async (req, res) => {
       schoolName, email, academicSession, website, decisionMaker,
       mobileNo, decisionMakerRole, strength, affiliationNumber,
       registrationNumber, pincode, state, district, addressLine1,
-      addressLine2, otpForFeeDiscount, discountOtpMobile
+      addressLine2, otpForFeeDiscount, discountOtpMobile, schoolId
     } = req.body;
 
     const required = { schoolName, email, mobileNo, academicSession, pincode, state, district };
@@ -20,6 +20,7 @@ const createSchoolinfo = async (req, res) => {
     const tcHeaderLogo = req.files?.tcHeaderLogo?.[0]?.path || null;
 
     const newSchoolinfo = new Schoolinfo({
+      schoolId: schoolId || req.user?.schoolId, // Fallback if applicable
       schoolName,
       email,
       academicSession,
@@ -68,20 +69,20 @@ const createSchoolinfo = async (req, res) => {
 const getSchoolinfo = async (req, res) => {
   try {
     const { schoolId } = req.query;
-    
+
     if (!schoolId) {
-      return res.status(400).json({ 
-        success: false, 
-        message: 'schoolId is required' 
+      return res.status(400).json({
+        success: false,
+        message: 'schoolId is required'
       });
     }
 
-    const schoolInfo = await Schoolinfo.findOne({ _id: schoolId });
-    
+    const schoolInfo = await Schoolinfo.findOne({ schoolId: schoolId });
+
     if (!schoolInfo) {
-      return res.status(404).json({ 
-        success: false, 
-        message: 'School information not found' 
+      return res.status(404).json({
+        success: false,
+        message: 'School information not found'
       });
     }
 
@@ -92,9 +93,9 @@ const getSchoolinfo = async (req, res) => {
 
   } catch (error) {
     console.error("Get Schoolinfo Error:", error);
-    res.status(500).json({ 
-      success: false, 
-      message: error.message 
+    res.status(500).json({
+      success: false,
+      message: error.message
     });
   }
 };

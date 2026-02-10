@@ -1,0 +1,208 @@
+/* ============================================ */
+/* COMPLEX MARKSHEET STYLES */
+/* ============================================ */
+
+.complex-marksheet {
+  font-family: 'Inter', Arial, sans-serif;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.complex-marksheet .marksheet-header {
+  border-bottom: 3px solid #000;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.complex-marksheet .exam-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 10px 0;
+}
+
+/* Student Info with Photo */
+.student-info-complex {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  padding: 15px;
+  border: 2px solid #000;
+  background: #f9fafb;
+}
+
+.student-info-complex .info-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.student-info-complex .info-row {
+  display: flex;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.student-info-complex .info-label {
+  font-weight: 600;
+  color: #1a202c;
+}
+
+.student-info-complex .student-photo {
+  width: 100px;
+  height: 120px;
+  border: 2px solid #000;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.student-info-complex .student-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Complex Multi-Term Table */
+.complex-marks-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 0.85rem;
+}
+
+.complex-marks-table th,
+.complex-marks-table td {
+  border: 2px solid #000;
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.complex-marks-table thead th {
+  background: #1e40af;
+  color: white;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.complex-marks-table .subject-col {
+  width: 120px;
+  font-weight: 700;
+}
+
+.complex-marks-table .term-header {
+  background: #3b82f6;
+  font-size: 0.9rem;
+}
+
+.complex-marks-table .sub-header {
+  background: #60a5fa;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.complex-marks-table .final-col {
+  background: #1e3a8a;
+  width: 80px;
+}
+
+.complex-marks-table tbody td {
+  background: white;
+  font-size: 0.8rem;
+}
+
+.complex-marks-table .subject-name {
+  text-align: left;
+  font-weight: 600;
+  padding-left: 10px;
+}
+
+.complex-marks-table .total-cell {
+  background: #e0f2fe;
+  font-weight: 700;
+}
+
+.complex-marks-table .final-total-cell {
+  background: #dbeafe;
+  font-weight: 800;
+  color: #1e40af;
+}
+
+/* Co-Scholastic Grid */
+.co-scholastic-section {
+  margin: 30px 0;
+}
+
+.co-scholastic-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.co-scholastic-table th,
+.co-scholastic-table td {
+  border: 2px solid #000;
+  padding: 10px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.co-scholastic-table thead th {
+  background: #1e40af;
+  color: white;
+  font-weight: 700;
+}
+
+.co-scholastic-table tbody td {
+  background: white;
+}
+
+/* Footer Section */
+.footer-section {
+  margin: 30px 0;
+  padding: 15px;
+  border: 2px solid #000;
+  background: #f9fafb;
+}
+
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-item {
+  display: flex;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+
+.footer-label {
+  font-weight: 700;
+  color: #1a202c;
+}
+
+/* Print Styles for Complex Format */
+@media print {
+  .complex-marksheet {
+    max-width: 100%;
+    padding: 20px;
+  }
+
+  .complex-marks-table {
+    font-size: 0.75rem;
+  }
+
+  .complex-marks-table th,
+  .complex-marks-table td {
+    padding: 6px 4px;
+  }
+
+  .student-info-complex {
+    page-break-inside: avoid;
+  }
+
+  .co-scholastic-section {
+    page-break-inside: avoid;
+  }
+}

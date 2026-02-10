@@ -23,7 +23,7 @@ const EditDeleteSemester = () => {
 
     // 1. Load classes
     api.get(`/api/classes?schoolId=${schoolId}`)
-      .then(res => setClassList(res.data || []))
+      .then(res => setClassList(Array.isArray(res.data) ? res.data : (res.data?.data || [])))
       .catch(err => {
         console.error("Failed to load classes", err);
         toast.error("Could not load class list");
@@ -49,7 +49,7 @@ const EditDeleteSemester = () => {
     setSelectedSemester(sem);
     setSemesterName(sem.term || "");
     setWeightage(sem.weightage?.toString() || "");
-    
+
     // Convert stored classes (strings) → match with classList objects
     const preSelected = classList.filter(cls => {
       const clsId = cls.baseName || cls.name || cls._id;
@@ -67,7 +67,7 @@ const EditDeleteSemester = () => {
 
   const toggleClass = (cls) => {
     if (isSubmitting || !selectedSemester) return;
-    
+
     const identifier = cls.baseName || cls.name || cls._id;
     const displayName = cls.baseName || cls.name || "Unnamed";
 
@@ -161,7 +161,7 @@ const EditDeleteSemester = () => {
 
       if (res.data?.success) {
         toast.success("Semester deleted successfully!", { theme: "colored" });
-        
+
         setSemesters(prev => prev.filter(s => s._id !== selectedSemester._id));
         setSelectedSemester(null);
         setConfirmDelete(false);

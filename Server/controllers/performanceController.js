@@ -195,14 +195,53 @@ const getStudentPerformanceSummary = async (req, res) => {
       return res.status(400).json({ message: 'Admission number and schoolId are required' });
     }
 
-    const performances = await Performance.find({
-      schoolId,
-      'records.admissionNo': admissionNo,
-      isPublished: true
-    }).select('examName subjectArea term subject records.$ academicYear');
+    // Find performances
+    const userRole = req.user?.role || '';
+    const isPrivileged = ['SCHOOL', 'SUPERADMIN', 'Class Teacher', 'Subject Teacher'].includes(userRole);
 
-    const summary = performances.map(perf => {
-      const studentRecord = perf.records[0];
+    let query = {
+      schoolId,
+      'records.admissionNo': admissionNo
+    };
+
+    // If not privileged, enforce result visibility
+    if (!isPrivileged) {
+      query.records.$elemMatch = {
+        admissionNo: admissionNo,
+        $or: [
+          { resultDeclared: true },
+          { $expr: { $eq: ["$isPublished", true] } }
+        ]
+      };
+      // Note: $expr inside elemMatch is restricted in many mongo versions, but we'll stick to logic flow.
+      // Actually simpler: Query all, then filter in JS to be safe and consistent.
+      // But to optimize fetch, we kept the query tight.
+      // For privileged users, we just want "all records for this student".
+    }
+
+    const performances = await Performance.find(query).lean();
+
+
+    // Secondary query if isPublished=true (since above $elemMatch might miss them if resultDeclared is false)
+    const publishedPerformances = await Performance.find({
+      schoolId,
+      isPublished: true,
+      'records.admissionNo': admissionNo
+    }).lean();
+
+    // Use a Set to avoid duplicates
+    const allPerfs = [...performances, ...publishedPerformances];
+    const uniquePerfsMap = new Map();
+    allPerfs.forEach(p => uniquePerfsMap.set(p._id.toString(), p));
+
+    const summary = Array.from(uniquePerfsMap.values()).map(perf => {
+      // Find the specific record for this student
+      const studentRecord = perf.records.find(r => r.admissionNo === admissionNo);
+
+      // Safety check: is it allowed?
+      const isAllowed = isPrivileged || perf.isPublished === true || studentRecord?.resultDeclared === true;
+      if (!isAllowed) return null;
+
       return {
         examName: perf.examName,
         subjectArea: perf.subjectArea,
@@ -214,7 +253,7 @@ const getStudentPerformanceSummary = async (req, res) => {
         grade: studentRecord.grade,
         remarks: studentRecord.remarks
       };
-    });
+    }).filter(item => item !== null);
 
     res.json(summary);
   } catch (error) {
@@ -393,6 +432,321 @@ const bulkDeletePerformance = async (req, res) => {
   }
 };
 
+const declareStudentResult = async (req, res) => {
+  try {
+    const {
+      schoolId,
+      class: className,
+      section,
+      term,
+      examName,
+      subjectArea,
+      subject,           // optional
+      studentIds         // array of student _id strings
+    } = req.body;
+
+    if (!schoolId || !className || !section || !term || !examName || !subjectArea || !Array.isArray(studentIds) || studentIds.length === 0) {
+      return res.status(400).json({ success: false, message: 'Required fields missing' });
+    }
+
+    const query = {
+      schoolId,
+      class: className,
+      section,
+      term,
+      examName,
+      subjectArea,
+      ...(subject && { subject })
+    };
+
+    const performance = await Performance.findOne(query);
+
+    if (!performance) {
+      // No performance record at all → all skipped
+      return res.json({
+        success: true,
+        declaredCount: 0,
+        skippedCount: studentIds.length,
+        skipped: studentIds.map(id => ({
+          studentId: id,
+          name: 'Unknown',
+          admissionNo: '—',
+          reason: 'No performance record exists for the student'
+        })),
+        message: 'No performance records found'
+      });
+    }
+
+    const declared = [];
+    const skipped = [];
+
+    performance.records = performance.records.map(record => {
+      const sid = record.studentId.toString();
+      if (!studentIds.includes(sid)) return record;
+
+      const studentInfo = {
+        studentId: sid,
+        name: record.studentName || 'Unknown',
+        admissionNo: record.admissionNo || '—'
+      };
+
+
+
+      // Case 1 & 2: Check if performance entry exists (marks field is set)
+      const hasPerformance = record.marks !== undefined && record.marks !== null;
+
+      if (!hasPerformance) {
+        skipped.push({ ...studentInfo, reason: 'Performance / marks not added' });
+        return record;
+      }
+
+      // Valid → declare/undeclare
+      const newStatus = req.body.status !== undefined ? req.body.status : true;
+
+      // If setting to same status, skip (unless we want to update timestamp)
+      if (record.resultDeclared === newStatus) {
+        skipped.push({ ...studentInfo, reason: `Already ${newStatus ? 'declared' : 'undeclared'}` });
+        return record;
+      }
+
+      record.resultDeclared = newStatus;
+      if (newStatus) {
+        record.declaredAt = new Date();
+        record.declaredBy = req.user?.name || req.user?._id?.toString() || 'System';
+      } else {
+        record.declaredAt = null;
+        record.declaredBy = null;
+      }
+      declared.push(studentInfo);
+
+      return record;
+    });
+
+    if (declared.length > 0) {
+      await performance.save();
+    }
+
+    res.json({
+      success: true,
+      declaredCount: declared.length,
+      skippedCount: skipped.length,
+      declared,
+      skipped,
+      message: declared.length > 0
+        ? `${declared.length} student(s) declared successfully`
+        : 'No students were eligible for declaration'
+    });
+
+  } catch (err) {
+    console.error('Declare error:', err);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
+const checkDeclarationStatus = async (req, res) => {
+  try {
+    const {
+      schoolId,
+      class: className,
+      section,
+      term,
+      examName,
+      subjectArea,
+      studentIds
+    } = req.body;
+
+    if (!schoolId || !className || !section || !term || !examName || !subjectArea || !Array.isArray(studentIds) || studentIds.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'Required fields missing'
+      });
+    }
+
+    const query = { schoolId, class: className, section, term, examName, subjectArea };
+    const performance = await Performance.findOne(query).lean();
+
+    if (!performance) {
+      const statusMap = {};
+      studentIds.forEach(id => statusMap[id] = false);
+      return res.json({
+        success: true,
+        statusMap,
+        alreadyDeclared: [],
+        allUndeclared: studentIds
+      });
+    }
+
+    const alreadyDeclared = [];
+    const undeclared = [];
+    const statusMap = {};
+
+    performance.records.forEach(record => {
+      const sid = record.studentId.toString();
+      if (studentIds.includes(sid)) {
+        const isDeclared = record.resultDeclared === true;
+        statusMap[sid] = isDeclared;
+
+        if (isDeclared) {
+          alreadyDeclared.push({
+            studentId: sid,
+            name: record.studentName || 'Unknown',
+            admissionNo: record.admissionNo || '—'
+          });
+        } else {
+          undeclared.push(sid);
+        }
+      }
+    });
+
+    res.json({
+      success: true,
+      statusMap,
+      alreadyDeclared,
+      undeclaredStudentIds: undeclared,
+      allSelectedCount: studentIds.length
+    });
+
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ success: false, message: 'Server error' });
+  }
+};
+
+// Quick check if performance record exists and has data for selected students
+const checkPerformanceExists = async (req, res) => {
+  try {
+    const {
+      schoolId,
+      class: className,
+      section,
+      term,
+      examName,
+      subjectArea,
+      studentIds
+    } = req.body;
+
+    if (!schoolId || !className || !section || !term || !examName || !subjectArea || !Array.isArray(studentIds)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Missing required fields'
+      });
+    }
+
+    const query = {
+      schoolId,
+      class: className,
+      section,
+      term,
+      examName,
+      subjectArea
+    };
+
+    const performance = await Performance.findOne(query).lean();
+
+    if (!performance || !performance.records || performance.records.length === 0) {
+      return res.json({
+        success: true,
+        hasPerformance: false,
+        message: 'No performance/marks record found for this exam'
+      });
+    }
+
+    // Optional: check if any selected student has an entry
+    const foundStudents = performance.records
+      .filter(r => studentIds.includes(r.studentId.toString()))
+      .map(r => ({
+        studentId: r.studentId.toString(),
+        name: r.studentName || 'Unknown'
+      }));
+
+    res.json({
+      success: true,
+      hasPerformance: true,
+      matchedStudentsCount: foundStudents.length,
+      message: foundStudents.length > 0
+        ? 'Performance record found'
+        : 'Performance record exists but none of selected students are in it'
+    });
+
+  } catch (err) {
+    console.error('checkPerformanceExists error:', err);
+    res.status(500).json({
+      success: false,
+      message: 'Server error during check'
+    });
+  }
+};
+
+const getExamMarksByStudentId = async (req, res) => {
+  try {
+    const { studentId } = req.params;
+    const { schoolId } = req.query;
+
+    if (!studentId || !schoolId) {
+      return res.status(400).json({
+        success: false,
+        message: 'studentId and schoolId are required'
+      });
+    }
+
+    // Check if user is privileged (School Admin / Teacher)
+    // If req.user is populated by auth middleware
+    const userRole = req.user?.role || '';
+    const isPrivileged = ['SCHOOL', 'SUPERADMIN', 'Class Teacher', 'Subject Teacher', 'Principal'].includes(userRole);
+
+    // Build Query
+    const query = {
+      schoolId,
+      'records.studentId': studentId
+    };
+
+    // If NOT privileged (i.e. Student/Parent), enforce publication check
+    if (!isPrivileged) {
+      query.$or = [
+        { isPublished: true },
+        { 'records.resultDeclared': true }
+      ];
+    }
+
+    const performances = await Performance.find(query).lean();
+
+    const marks = [];
+
+    performances.forEach(perf => {
+      const studentRecord = perf.records.find(r => r.studentId.toString() === studentId);
+
+      // If privileged, always show. If not, check publication status.
+      const isVisible = isPrivileged || (perf.isPublished || (studentRecord && studentRecord.resultDeclared));
+
+      if (studentRecord && isVisible) {
+        marks.push({
+          examName: perf.examName,
+          subjectArea: perf.subjectArea,
+          subject: perf.subject,
+          term: perf.term,
+          academicYear: perf.academicYear,
+          marks: studentRecord.marks,
+          status: studentRecord.status,
+          grade: studentRecord.grade,
+          remarks: studentRecord.remarks,
+          declaredAt: studentRecord.declaredAt
+        });
+      }
+    });
+
+    res.json({
+      success: true,
+      marks
+    });
+  } catch (error) {
+    console.error('Error fetching exam marks by student ID:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Server error while fetching marks'
+    });
+  }
+};
+
 // ─────────────────────────────────────────────────────────────
 // Export ALL functions
 // ─────────────────────────────────────────────────────────────
@@ -406,5 +760,9 @@ module.exports = {
   togglePublishResults,
   searchPerformanceForDelete,
   deletePerformance,
-  bulkDeletePerformance
+  bulkDeletePerformance,
+  declareStudentResult,
+  checkDeclarationStatus,
+  checkPerformanceExists,
+  getExamMarksByStudentId
 };

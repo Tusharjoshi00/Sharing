@@ -428,6 +428,16 @@ export default function StudentPerformance() {
 
           <div className="filter-row">
             <div className="filter-group-premium">
+              <label>Subject Area *</label>
+              <select name="subjectArea" value={filters.subjectArea} onChange={handleFilterChange}>
+                <option value="">Select Area</option>
+                <option value="Scholastic">Scholastic</option>
+                <option value="Co-Scholastic">Co-Scholastic</option>
+                <option value="Other Subjects">Other Subjects</option>
+                <option value="Additional Subjects">Additional Subjects</option>
+              </select>
+            </div>
+            <div className="filter-group-premium">
               <label>Subject *</label>
               <select name="subject" value={filters.subject} onChange={handleFilterChange}>
                 <option value="">Select Subject</option>
@@ -438,6 +448,9 @@ export default function StudentPerformance() {
                 ))}
               </select>
             </div>
+          </div>
+
+          <div className="filter-row">
             <div className="filter-group-premium">
               <label>Semester/Term *</label>
               <select name="semester" value={filters.semester} onChange={handleFilterChange}>
@@ -447,19 +460,6 @@ export default function StudentPerformance() {
                     {sem.term} {sem.weightage ? `(${sem.weightage}%)` : ""}
                   </option>
                 ))}
-              </select>
-            </div>
-          </div>
-
-          <div className="filter-row">
-            <div className="filter-group-premium">
-              <label>Subject Area *</label>
-              <select name="subjectArea" value={filters.subjectArea} onChange={handleFilterChange}>
-                <option value="">Select Area</option>
-                <option value="Scholastic">Scholastic</option>
-                <option value="Co-Scholastic">Co-Scholastic</option>
-                <option value="Other Subjects">Other Subjects</option>
-                <option value="Additional Subjects">Additional Subjects</option>
               </select>
             </div>
             <div className="filter-group-premium">

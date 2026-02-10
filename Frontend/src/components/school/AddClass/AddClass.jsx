@@ -28,7 +28,7 @@ const AddClass = () => {
   const fetchClasses = async () => {
     try {
       const res = await axios.get(`${API_BASE_URL}?schoolId=${schoolId}`);
-      setClassList(res.data || []);
+      setClassList(Array.isArray(res.data) ? res.data : (res.data?.data || []));
     } catch (err) {
       console.error(err);
       toast.error('Failed to load classes');

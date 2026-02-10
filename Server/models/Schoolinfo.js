@@ -2,6 +2,7 @@
 const mongoose = require('mongoose');
 
 const schoolinfoSchema = new mongoose.Schema({
+  schoolId: { type: String, required: true },
   schoolName: { type: String, required: true, trim: true },
   email: { type: String, required: true, lowercase: true, unique: true },
   academicSession: { type: String, required: true },
@@ -20,7 +21,7 @@ const schoolinfoSchema = new mongoose.Schema({
     line1: { type: String },
     line2: { type: String }
   },
- bankDetails: {
+  bankDetails: {
     bankName: { type: String, trim: true },
     accountHolderName: { type: String, trim: true },
     branchName: { type: String, trim: true },
